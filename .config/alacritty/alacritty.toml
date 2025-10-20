@@ -1,0 +1,12 @@
+[window]
+padding.x = 10
+padding.y = 10
+opacity = 0.85
+blur = true
+
+[keyboard]
+bindings = [
+	{ key = "C", mods = "Control", action = "Copy" },
+	{ key = "V", mods = "Control", action = "Paste" },
+	{ key = "x", mods = "Control", chars = "\u0003" },
+]

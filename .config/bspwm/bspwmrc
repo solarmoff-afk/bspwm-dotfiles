@@ -1,0 +1,67 @@
+#!/bin/bash
+
+# Хот кеи запускаем
+sxhkd &
+
+# Рабочие столы, мне 5 за глаза
+bspc monitor -d 1 2 3 4 5
+
+# Ширина обводки
+bspc config border_width 0
+
+# Отсупы
+bspc config window_gap 10
+
+# Попросим зарезервировать кусок экрана снизу для дока
+bspc config top_padding 0
+bspc config bottom_padding 56
+bspc config left_padding 0
+bspc config right_padding 0
+
+bspc config split_ratio 0.5
+
+# Цвета прикольные
+bspc comfig normal_border_color "#323232"
+bspc config focused_border_color "0088FF"
+bspc config presel_feedback_color "FF0000"
+
+# Чтобы окна в плавающем режиме открывались
+bspc rule -a Alacritty state=floating
+
+bspc config pointer_follows_focus false
+bspc config focus_follows_pointer true
+
+# cumпозитор для сок интерфейса
+picom &
+
+# Включаем тапы на тачпаде (Сюда ваш тачпад)
+xinput set-prop "SynPS/2 Synaptics TouchPad" "libinput Tapping Enabled" 1
+
+# Сэнса тачпада
+# -0.5 very slow
+# -0.2 slow
+# 0.0 normal
+# +0.5 fast
+
+xinput set-prop "SynPS/2 Synaptics TouchPad" "libinput Accel Speed" -0.15
+
+# Добавляет переключение языка на шифт альт
+setxkbmap -layout us,ru -option grp:alt_shift_toggle
+
+# Ставим обои (Если нет WAL)
+# feh --bg-scale wallpapers/wallpaper1.jpg
+
+# Ставим обои
+wal -i wallpapers/wallpaper1.jpg
+
+# Док панель как в мак ос
+plank &
+
+# Лемонбар
+~/.config/bspwm/scripts/bar.sh | lemonbar -p -g x24 -f "Fira Code Nerd Font-10" -B '#DD282A36' -F '#F8F8F2' &
+
+# Управление окнами мышкой
+bspc config pointer_modifier mod4
+bspc config pointer_action1 move
+bspc config pointer_action2 resize_side
+bspc config pointer_action3 resize_corner

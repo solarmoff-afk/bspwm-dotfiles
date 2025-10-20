@@ -1,0 +1,42 @@
+# Файл для конфигурации хот кеев
+# Super = кнопка windows
+
+# Запуск терминала
+super + t
+	alacritty
+
+# Запускалка приложений
+super + d
+	dmenu_run
+
+# Закрыть окно
+super + q
+	bspc node -c
+
+# Переключить окно
+super + Tab
+	bspc node -f next
+
+# Переключить лайаут
+super + m
+	bspc desktop -l next
+
+# Открыть окно в полный экран
+super + f
+	bspc node -t fullscreen
+
+# Выйти из сессии
+super + Escape
+	pkill -USR1 bspwm 
+	
+# Сделать окно плавающим либо обычным
+super + space
+	bspc node -t "~{floating,tiled}"
+
+# Скриншот
+Print
+	flameshot gui
+
+# Рандомные обои из home/пользователь/wallpapers/*
+super + w
+	~/.config/bspwm/scripts/random_wallpaper.sh
